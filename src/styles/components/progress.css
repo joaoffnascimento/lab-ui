@@ -1,0 +1,87 @@
+.lab-progress,
+.lab-countdown {
+  --lab-bar: var(--lab-accent-text);
+  display: block;
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  appearance: none;
+  border: 0;
+  border-radius: var(--lab-radius-pill);
+  background: var(--lab-line);
+}
+:is(.lab-progress, .lab-countdown)::-webkit-progress-bar {
+  background: var(--lab-line);
+}
+:is(.lab-progress, .lab-countdown)::-webkit-progress-value {
+  border-radius: var(--lab-radius-pill);
+  background: var(--lab-bar);
+  transition: width var(--lab-slow) linear;
+}
+:is(.lab-progress, .lab-countdown)::-moz-progress-bar {
+  border-radius: var(--lab-radius-pill);
+  background: var(--lab-bar);
+}
+.lab-progress--ok {
+  --lab-bar: var(--lab-ok);
+}
+.lab-progress--danger {
+  --lab-bar: var(--lab-danger);
+}
+.lab-progress:indeterminate {
+  background: linear-gradient(90deg, transparent, var(--lab-bar), transparent) no-repeat var(--lab-line);
+  background-size: 40% 100%;
+  animation: lab-sweep 1.4s var(--lab-ease) infinite;
+}
+.lab-progress:indeterminate::-webkit-progress-bar {
+  background: transparent;
+}
+.lab-progress:indeterminate::-moz-progress-bar {
+  background: transparent;
+}
+@keyframes lab-sweep {
+  from {
+    background-position: -60% 0;
+  }
+  to {
+    background-position: 160% 0;
+  }
+}
+.lab-countdown {
+  height: 4px;
+}
+.lab-countdown[data-urgent="true"] {
+  --lab-bar: var(--lab-warn);
+}
+.lab-countdown__value {
+  color: var(--lab-text-strong);
+  font-family: var(--lab-font-mono);
+  font-size: var(--lab-text-xl);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.lab-meter {
+  display: block;
+  width: 100%;
+  height: var(--lab-space-3);
+  /* Slices the bar into segments, so a level reads as a level and not as progress. */
+  mask-image: repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 7px);
+}
+.lab-meter::-webkit-meter-bar {
+  height: var(--lab-space-3);
+  border: 0;
+  border-radius: 0;
+  background: var(--lab-line-strong);
+}
+.lab-meter::-webkit-meter-optimum-value {
+  background: var(--lab-accent-text);
+}
+.lab-meter::-webkit-meter-suboptimum-value {
+  background: var(--lab-warn);
+}
+.lab-meter::-webkit-meter-even-less-good-value {
+  background: var(--lab-danger);
+}
+.lab-meter::-moz-meter-bar {
+  background: var(--lab-accent-text);
+}

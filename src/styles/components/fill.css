@@ -1,0 +1,57 @@
+/* A console as tall as the window: the page does not scroll, its columns and the conversation do. */
+.lab-shell[data-layout="console"].lab-shell--fill {
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+  height: var(--lab-fill-height, calc(100dvh - 5rem));
+  padding-block: var(--lab-space-4);
+}
+.lab-shell--fill > :is(.lab-shell__side, .lab-shell__main, .lab-shell__detail) {
+  min-height: 0;
+  overflow-y: auto;
+}
+/* Everything between a column and its conversation, custom elements included, passes the height on. */
+.lab-shell--fill :is(.lab-shell__main, .lab-shell__detail):has(.lab-messages),
+.lab-shell--fill :is(.lab-shell__main, .lab-shell__detail) :has(.lab-messages) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.lab-shell--fill .lab-messages {
+  flex: 1;
+}
+/* What is written sits in the same column as what is read. */
+.lab-shell--fill :is(.lab-composer, .lab-typing) {
+  width: min(100%, var(--lab-reading));
+  margin-inline: auto;
+}
+@media (min-width: 68.75rem) {
+  .lab-shell[data-layout="console"]:has(> .lab-shell__detail--start) {
+    grid-template-columns: 17rem 15rem minmax(0, 1fr);
+  }
+  .lab-shell[data-layout="console"]:not(:has(> .lab-shell__side)):has(> .lab-shell__detail--start) {
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+  /* Put the panel first in the markup too, so that the focus follows what is seen. */
+  .lab-shell[data-layout="console"] > .lab-shell__detail--start {
+    order: -1;
+  }
+}
+/*
+ * A scrolling container cuts whatever leaves its edge, at any depth, so the ring is drawn inside. The halo
+ * in the page colour keeps it apart from a filled control. The composer shows focus on its own pill.
+ */
+.lab-shell--fill > :is(.lab-shell__side, .lab-shell__main, .lab-shell__detail) :focus-visible:not(.lab-composer__input),
+.lab-shell[data-layout="console"] > .lab-shell__detail[data-open="true"] :focus-visible:not(.lab-composer__input) {
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 4px var(--lab-bg);
+}
+@media (max-width: 47.9375rem) {
+  /* The top bar takes a second row for its navigation. */
+  .lab-shell[data-layout="console"].lab-shell--fill {
+    height: var(--lab-fill-height, calc(100dvh - 7.5rem));
+  }
+  .lab-shell[data-layout="console"].lab-shell--fill:has(> .lab-shell__side) {
+    grid-template-rows: minmax(0, 30dvh) minmax(0, 1fr);
+  }
+}

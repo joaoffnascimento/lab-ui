@@ -1,0 +1,143 @@
+.lab-messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lab-space-1);
+  min-height: 0;
+  overflow-y: auto;
+  /* In a wide panel the conversation stays a readable column, so own and others' messages stay close. */
+  padding: var(--lab-space-4) max(var(--lab-space-4), (100% - var(--lab-reading)) / 2);
+}
+.lab-messages:focus-visible {
+  outline-offset: -2px;
+}
+/* Messages rest at the bottom while there are few, without breaking scrolling when there are many. */
+.lab-messages > :first-child {
+  margin-top: auto;
+}
+.lab-message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 85%;
+  margin-top: var(--lab-space-3);
+}
+.lab-message__header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--lab-space-2);
+  margin-bottom: var(--lab-space-1);
+}
+.lab-message__author {
+  color: var(--lab-text-strong);
+  font-size: var(--lab-text-sm);
+  font-weight: 600;
+}
+.lab-message__time {
+  color: var(--lab-muted);
+  font-family: var(--lab-font-mono);
+  font-size: var(--lab-text-xs);
+}
+.lab-message__body {
+  padding: var(--lab-space-2) var(--lab-space-3);
+  border: 1px solid var(--lab-line);
+  border-radius: var(--lab-radius-md);
+  background: var(--lab-surface-raised);
+  color: var(--lab-text);
+  font-size: var(--lab-text-sm);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.lab-message--own {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+.lab-message--own .lab-message__body {
+  border-color: var(--lab-accent-line);
+  background: color-mix(in srgb, var(--lab-accent) 12%, var(--lab-surface));
+}
+/* A follow-up of the same author: the header stays for screen readers and leaves the screen. */
+.lab-message--follow {
+  margin-top: 0;
+}
+.lab-message--follow .lab-message__header {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.lab-message--system {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--lab-space-2);
+  align-self: center;
+  max-width: 100%;
+  color: var(--lab-muted);
+  font-family: var(--lab-font-mono);
+  font-size: var(--lab-text-xs);
+  text-align: center;
+}
+.lab-typing {
+  display: flex;
+  align-items: center;
+  gap: var(--lab-space-2);
+  min-height: var(--lab-space-7);
+  padding: 0 var(--lab-space-4);
+  color: var(--lab-muted);
+  font-size: var(--lab-text-xs);
+}
+.lab-typing__dots {
+  display: inline-flex;
+  gap: 3px;
+}
+.lab-typing__dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentcolor;
+  animation: lab-blink 1.2s ease-in-out infinite;
+}
+.lab-typing__dots i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.lab-typing__dots i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes lab-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+.lab-composer {
+  display: flex;
+  align-items: center;
+  gap: var(--lab-space-1);
+  padding: 2px;
+  border: 1px solid var(--lab-line-field);
+  border-radius: var(--lab-radius-pill);
+  background: var(--lab-surface-sunken);
+}
+.lab-composer:focus-within {
+  border-color: var(--lab-accent-text);
+  box-shadow: 0 0 0 1px var(--lab-accent-text);
+}
+.lab-composer__input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--lab-target);
+  padding: 0 var(--lab-space-4);
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--lab-text-strong);
+}
+.lab-composer__input::placeholder {
+  color: var(--lab-muted);
+}
+.lab-composer__input:disabled {
+  cursor: not-allowed;
+}
+.lab-composer:has(.lab-composer__input:disabled) {
+  opacity: 0.42;
+}

@@ -1,0 +1,52 @@
+.lab-chip {
+  --lab-chip-color: var(--lab-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lab-space-2);
+  height: var(--lab-space-7);
+  padding: 0 var(--lab-space-3);
+  border: 1px solid color-mix(in srgb, var(--lab-chip-color) 32%, transparent);
+  border-radius: var(--lab-radius-pill);
+  /* Opaque, so that the contrast of the label does not depend on the hover or pressed tint behind it. */
+  background: color-mix(in srgb, var(--lab-chip-color) 8%, var(--lab-surface));
+  color: var(--lab-chip-color);
+  font-family: var(--lab-font-mono);
+  font-size: var(--lab-text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.lab-chip::before {
+  width: var(--lab-space-2);
+  height: var(--lab-space-2);
+  border-radius: 50%;
+  background: currentcolor;
+  content: "";
+}
+.lab-chip--live {
+  --lab-chip-color: var(--lab-accent-text);
+}
+.lab-chip--live::before {
+  animation: lab-pulse 1.6s var(--lab-ease) infinite;
+}
+.lab-chip--ok {
+  --lab-chip-color: var(--lab-ok);
+}
+.lab-chip--warn {
+  --lab-chip-color: var(--lab-warn);
+}
+.lab-chip--danger {
+  --lab-chip-color: var(--lab-danger);
+}
+.lab-chip--idle::before {
+  border: 1px solid currentcolor;
+  background: transparent;
+}
+@keyframes lab-pulse {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentcolor 60%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 var(--lab-space-2) transparent;
+  }
+}

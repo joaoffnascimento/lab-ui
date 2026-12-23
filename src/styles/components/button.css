@@ -1,0 +1,129 @@
+.lab-button,
+.lab-icon-button {
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  gap: var(--lab-space-2);
+  min-height: var(--lab-target);
+  border: 1px solid var(--lab-line-strong);
+  border-radius: var(--lab-radius-pill);
+  background: transparent;
+  color: var(--lab-text-strong);
+  font-size: var(--lab-text-sm);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--lab-fast) var(--lab-ease),
+    border-color var(--lab-fast) var(--lab-ease),
+    color var(--lab-fast) var(--lab-ease),
+    transform var(--lab-fast) var(--lab-ease);
+}
+.lab-icon-button {
+  position: relative;
+}
+.lab-button {
+  position: relative;
+  padding: 0 var(--lab-space-5);
+  white-space: nowrap;
+}
+.lab-icon-button {
+  width: var(--lab-target);
+  padding: 0;
+}
+:where(.lab-button, .lab-icon-button):hover {
+  border-color: var(--lab-muted);
+  background: color-mix(in srgb, var(--lab-text) 7%, transparent);
+}
+:where(.lab-button, .lab-icon-button):active {
+  transform: translateY(1px);
+}
+.lab-button--primary,
+.lab-button--primary:hover {
+  border-color: var(--lab-accent);
+  background: var(--lab-accent);
+  color: var(--lab-accent-ink);
+}
+.lab-button--primary:hover {
+  border-color: color-mix(in oklab, var(--lab-accent) 82%, var(--lab-accent-ink));
+  background: color-mix(in oklab, var(--lab-accent) 88%, white);
+}
+.lab-button--quiet,
+.lab-icon-button--quiet {
+  border-color: transparent;
+  color: var(--lab-muted);
+}
+.lab-button--quiet:hover,
+.lab-icon-button--quiet:hover {
+  border-color: transparent;
+  color: var(--lab-text-strong);
+}
+.lab-button--danger,
+.lab-icon-button--danger {
+  border-color: color-mix(in srgb, var(--lab-danger) 45%, transparent);
+  color: var(--lab-danger);
+}
+.lab-button--danger:hover,
+.lab-icon-button--danger:hover {
+  border-color: var(--lab-danger);
+  background: color-mix(in srgb, var(--lab-danger) 12%, transparent);
+}
+.lab-icon-button[aria-pressed="true"]:not([data-on], [data-off]),
+.lab-icon-button[data-on]:not([data-on="false"]) {
+  border-color: var(--lab-accent-line);
+  background: var(--lab-accent-soft);
+  color: var(--lab-accent-text);
+}
+/* Off reads without colour too: the line through the icon. */
+.lab-icon-button.lab-icon-button[data-off]:not([data-off="false"]) {
+  border-color: var(--lab-danger);
+  background: color-mix(in srgb, var(--lab-danger) 12%, transparent);
+  color: var(--lab-danger);
+}
+.lab-icon-button[data-off]:not([data-off="false"], [aria-busy="true"])::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.625rem;
+  height: 2px;
+  border-radius: 1px;
+  background: currentcolor;
+  content: "";
+  translate: -50% -50%;
+  rotate: -45deg;
+}
+:where(.lab-button, .lab-icon-button):is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+}
+/* The label keeps its room while the spinner shows, so the button does not change size. */
+:is(.lab-button, .lab-icon-button)[aria-busy="true"] {
+  color: transparent;
+  cursor: progress;
+}
+/* Transparent, not hidden: a hidden label would leave the button without a name. */
+:is(.lab-button, .lab-icon-button)[aria-busy="true"] > * {
+  opacity: 0;
+}
+:is(.lab-button, .lab-icon-button)[aria-busy="true"]::after {
+  position: absolute;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid var(--lab-text-strong);
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: lab-spin 0.7s linear infinite;
+  content: "";
+}
+.lab-button--primary[aria-busy="true"]::after {
+  border-color: var(--lab-accent-ink);
+  border-inline-end-color: transparent;
+}
+@keyframes lab-spin {
+  to {
+    rotate: 1turn;
+  }
+}

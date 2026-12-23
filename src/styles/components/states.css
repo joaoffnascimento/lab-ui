@@ -1,0 +1,49 @@
+.lab-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--lab-space-3);
+  padding: var(--lab-space-12) var(--lab-space-6);
+  text-align: center;
+}
+.lab-empty__icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px dashed var(--lab-line-strong);
+  border-radius: 50%;
+  color: var(--lab-muted);
+}
+.lab-empty__icon--error {
+  border-color: var(--lab-danger);
+  color: var(--lab-danger);
+}
+.lab-empty p {
+  max-width: 34ch;
+  color: var(--lab-muted);
+  font-size: var(--lab-text-sm);
+}
+.lab-empty .lab-button {
+  margin-top: var(--lab-space-2);
+}
+.lab-skeleton {
+  display: block;
+  height: 0.875rem;
+  border-radius: var(--lab-radius-sm);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--lab-text) 8%, transparent), transparent)
+    no-repeat var(--lab-line);
+  background-size: 40% 100%;
+  animation: lab-sweep 1.6s linear infinite;
+}
+.lab-skeleton--title {
+  width: 45%;
+  height: var(--lab-space-6);
+}
+.lab-skeleton--short {
+  width: 60%;
+}
+.lab-skeleton--block {
+  height: 8rem;
+  border-radius: var(--lab-radius-md);
+}

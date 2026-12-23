@@ -1,0 +1,122 @@
+/* Zero specificity, so that lab-stack or lab-row on the same element decide the layout. */
+:where(.lab-card) {
+  display: block;
+}
+.lab-card {
+  padding: var(--lab-space-6);
+  border: 1px solid var(--lab-line);
+  border-radius: var(--lab-radius-lg);
+  background: var(--lab-surface);
+  color: inherit;
+  text-align: start;
+  text-decoration: none;
+}
+a.lab-card,
+button.lab-card {
+  cursor: pointer;
+  transition:
+    border-color var(--lab-fast) var(--lab-ease),
+    background-color var(--lab-fast) var(--lab-ease);
+}
+a.lab-card:hover,
+button.lab-card:hover {
+  border-color: var(--lab-line-strong);
+  background: var(--lab-surface-raised);
+}
+.lab-card:is([aria-selected="true"], [aria-current="true"], [aria-pressed="true"]) {
+  border-color: var(--lab-accent-text);
+  background: color-mix(in srgb, var(--lab-accent) 8%, var(--lab-surface));
+}
+.lab-card:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.lab-card__value {
+  display: block;
+  margin-top: var(--lab-space-2);
+  color: var(--lab-text-strong);
+  font-family: var(--lab-font-mono);
+  font-size: var(--lab-text-2xl);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.lab-panel {
+  min-width: 0;
+  overflow: clip;
+  border: 1px solid var(--lab-line);
+  border-radius: var(--lab-radius-lg);
+  background: var(--lab-surface);
+}
+/* The clip keeps rows inside the rounded corners; it steps aside while something inside shows a focus ring. */
+.lab-panel:has(:focus-visible) {
+  overflow: visible;
+}
+.lab-panel > .lab-list:last-child > :last-child,
+.lab-panel > .lab-list:last-child > :last-child > .lab-list__row {
+  border-radius: 0 0 calc(var(--lab-radius-lg) - 1px) calc(var(--lab-radius-lg) - 1px);
+}
+.lab-panel__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--lab-space-3);
+  min-height: 4rem;
+  padding: var(--lab-space-2) var(--lab-space-3) var(--lab-space-2) var(--lab-space-5);
+  border-bottom: 1px solid var(--lab-line);
+}
+.lab-panel__body {
+  padding: var(--lab-space-5);
+}
+.lab-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--lab-space-2);
+  padding: var(--lab-space-2);
+  border: 1px solid var(--lab-line);
+  /* Half the height of one row: a pill while it fits, and never an oval when it wraps. */
+  border-radius: calc(var(--lab-target) / 2 + var(--lab-space-2) + 1px);
+  background: var(--lab-surface);
+}
+@media (max-width: 30rem) {
+  .lab-toolbar {
+    border-radius: var(--lab-radius-lg);
+  }
+}
+/* Stays in reach at the foot of the screen while the content above it scrolls. */
+.lab-toolbar--dock {
+  position: sticky;
+  z-index: 5;
+  bottom: var(--lab-space-3);
+  align-self: center;
+  max-width: 100%;
+}
+.lab-toolbar__divider {
+  width: 1px;
+  height: var(--lab-space-6);
+  margin: 0 var(--lab-space-1);
+  background: var(--lab-line-strong);
+}
+@media (max-width: 30rem) {
+  .lab-toolbar__divider {
+    display: none;
+  }
+}
+.lab-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--lab-space-3) var(--lab-space-4);
+  font-size: var(--lab-text-sm);
+}
+.lab-facts dt {
+  color: var(--lab-muted);
+}
+.lab-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--lab-font-mono);
+  text-align: end;
+}

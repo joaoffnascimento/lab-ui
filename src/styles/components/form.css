@@ -1,0 +1,214 @@
+.lab-field {
+  display: grid;
+  gap: var(--lab-space-2);
+  min-width: 0;
+}
+.lab-field__label {
+  color: var(--lab-text-strong);
+  font-size: var(--lab-text-sm);
+  font-weight: 500;
+}
+.lab-field__control {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--lab-target);
+  padding: 0 var(--lab-space-4);
+  border: 1px solid var(--lab-line-field);
+  border-radius: var(--lab-radius-md);
+  background-color: var(--lab-surface-sunken);
+  color: var(--lab-text-strong);
+  transition: border-color var(--lab-fast) var(--lab-ease);
+}
+.lab-field__control::placeholder {
+  color: var(--lab-muted);
+}
+.lab-field__control:hover {
+  border-color: var(--lab-muted);
+}
+.lab-field__control:focus-visible {
+  border-color: var(--lab-accent-text);
+  outline-offset: 0;
+}
+textarea.lab-field__control {
+  min-height: 6rem;
+  padding-block: var(--lab-space-3);
+  resize: vertical;
+}
+select.lab-field__control {
+  appearance: none;
+  padding-inline-end: var(--lab-space-10);
+  /* A chevron from two gradients: an image would need a data: URL, which the security policy refuses. */
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--lab-muted) 50%),
+    linear-gradient(135deg, var(--lab-muted) 50%, transparent 50%);
+  background-position:
+    right 1.3rem center,
+    right 1rem center;
+  background-size: 0.35rem 0.35rem;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+.lab-field__control:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.lab-field__control[aria-invalid="true"] {
+  border-color: var(--lab-danger);
+}
+.lab-field__hint,
+.lab-field__error {
+  font-size: var(--lab-text-sm);
+}
+.lab-field__hint {
+  color: var(--lab-muted);
+}
+.lab-field__error {
+  display: flex;
+  align-items: center;
+  gap: var(--lab-space-2);
+  color: var(--lab-danger);
+}
+.lab-segmented [type="radio"] {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.lab-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lab-space-3);
+  min-height: var(--lab-target);
+  font-size: var(--lab-text-sm);
+  cursor: pointer;
+}
+.lab-switch input {
+  position: relative;
+  flex: none;
+  width: var(--lab-space-11);
+  height: var(--lab-space-6);
+  margin: 0;
+  appearance: none;
+  border: 1px solid var(--lab-line-field);
+  border-radius: var(--lab-radius-pill);
+  background: var(--lab-surface-sunken);
+  cursor: pointer;
+  transition: background-color var(--lab-fast) var(--lab-ease);
+}
+.lab-switch input::before {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--lab-muted);
+  content: "";
+  transition: translate var(--lab-fast) var(--lab-ease);
+}
+.lab-switch input:checked {
+  border-color: var(--lab-accent-text);
+  background: var(--lab-accent-text);
+}
+.lab-switch input:checked::before {
+  background: var(--lab-bg);
+  translate: 1.25rem;
+}
+.lab-switch:has(input:disabled) {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.lab-slider {
+  /* bindSlider() keeps this in step with the value; CSS alone cannot read it. */
+  --lab-value: 50%;
+  width: 100%;
+  min-width: 6rem;
+  height: var(--lab-target);
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.lab-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: var(--lab-radius-pill);
+  background: linear-gradient(
+    to right,
+    var(--lab-accent-text) var(--lab-value),
+    var(--lab-line-field) var(--lab-value)
+  );
+}
+.lab-slider::-moz-range-track {
+  height: 4px;
+  border-radius: var(--lab-radius-pill);
+  background: var(--lab-line-field);
+}
+.lab-slider::-moz-range-progress {
+  height: 4px;
+  border-radius: var(--lab-radius-pill);
+  background: var(--lab-accent-text);
+}
+.lab-slider::-webkit-slider-thumb {
+  width: 1rem;
+  height: 1rem;
+  margin-top: -6px;
+  appearance: none;
+  border: 3px solid var(--lab-accent-text);
+  border-radius: 50%;
+  background: var(--lab-text-strong);
+}
+.lab-slider::-moz-range-thumb {
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 3px solid var(--lab-accent-text);
+  border-radius: 50%;
+  background: var(--lab-text-strong);
+}
+.lab-slider:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.lab-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid var(--lab-line-field);
+  border-radius: var(--lab-radius-pill);
+  background: var(--lab-surface-sunken);
+}
+.lab-segmented label {
+  position: relative;
+  display: flex;
+}
+.lab-segmented span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: var(--lab-target);
+  min-height: var(--lab-target);
+  padding: 0 var(--lab-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--lab-radius-pill);
+  color: var(--lab-muted);
+  font-size: var(--lab-text-sm);
+  font-weight: 500;
+  pointer-events: none;
+}
+.lab-segmented label:hover span {
+  color: var(--lab-text-strong);
+}
+.lab-segmented input:checked + span {
+  border-color: var(--lab-accent-text);
+  background: var(--lab-surface-raised);
+  color: var(--lab-text-strong);
+}
+.lab-segmented input:focus-visible + span {
+  outline: 2px solid var(--lab-accent-text);
+  outline-offset: 2px;
+}
+.lab-segmented input:disabled + span {
+  opacity: 0.42;
+}

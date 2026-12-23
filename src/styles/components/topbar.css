@@ -1,0 +1,126 @@
+.lab-topbar {
+  position: sticky;
+  z-index: 10;
+  top: var(--lab-space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--lab-space-4);
+  width: min(100% - 2 * var(--lab-space-4), 72rem);
+  margin: var(--lab-space-3) auto 0;
+  padding: var(--lab-space-1) var(--lab-space-2);
+  border: 1px solid var(--lab-line);
+  border-radius: var(--lab-radius-pill);
+  background: color-mix(in srgb, var(--lab-bg) 78%, transparent);
+  backdrop-filter: blur(16px);
+}
+.lab-topbar__mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lab-space-3);
+  min-height: var(--lab-target);
+  padding: 0 var(--lab-space-2);
+  border-radius: var(--lab-radius-pill);
+  color: var(--lab-text-strong);
+  font-size: var(--lab-text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  min-width: 0;
+}
+/* The name shortens before it pushes the actions out; its text stays in the accessibility tree. */
+.lab-topbar__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lab-topbar__badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--lab-space-7);
+  height: var(--lab-space-7);
+  border-radius: var(--lab-radius-pill);
+  background: var(--lab-accent);
+  color: var(--lab-accent-ink);
+  font-family: var(--lab-font-mono);
+  font-size: var(--lab-text-xs);
+  font-weight: 700;
+}
+.lab-topbar__nav {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: var(--lab-space-1);
+  min-width: 0;
+}
+.lab-topbar__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--lab-target);
+  padding: 0 var(--lab-space-4);
+  border-radius: var(--lab-radius-pill);
+  color: var(--lab-muted);
+  font-size: var(--lab-text-sm);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color var(--lab-fast) var(--lab-ease),
+    background-color var(--lab-fast) var(--lab-ease);
+}
+/* The row scrolls on narrow screens, which would cut a ring drawn outside the link. */
+.lab-topbar__nav a:focus-visible {
+  outline-offset: -2px;
+}
+.lab-topbar__nav a:hover {
+  color: var(--lab-text-strong);
+}
+.lab-topbar__nav a[aria-current="page"] {
+  background: var(--lab-accent-soft);
+  color: var(--lab-text-strong);
+}
+.lab-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--lab-space-1);
+  margin-inline-start: auto;
+}
+@media (max-width: 47.9375rem) {
+  .lab-topbar {
+    flex-wrap: wrap;
+    row-gap: 0;
+    border-radius: var(--lab-radius-lg);
+  }
+  .lab-topbar__nav {
+    order: 3;
+    flex-basis: 100%;
+    /* "safe" keeps the first item reachable when the row has to scroll. */
+    justify-content: safe center;
+    overflow-x: auto;
+    border-top: 1px solid var(--lab-line);
+    scrollbar-width: none;
+  }
+  .lab-topbar__nav a {
+    justify-content: center;
+    min-width: 5rem;
+    padding: 0 var(--lab-space-3);
+  }
+  /* Five items or more need the room more than each needs its width. */
+  .lab-topbar__nav:has(> :nth-child(5)) a {
+    min-width: 0;
+    padding: 0 var(--lab-space-2);
+  }
+}
+@media (max-width: 30rem) {
+  .lab-topbar__nav:has(> :nth-child(5)) a {
+    padding: 0 var(--lab-space-1);
+    font-size: var(--lab-text-xs);
+  }
+}
+/* Out of sight, not out of the page: the link to home keeps its name. */
+@media (max-width: 30rem) {
+  .lab-topbar__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}

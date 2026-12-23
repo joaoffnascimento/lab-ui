@@ -1,0 +1,115 @@
+.lab-shell {
+  width: min(100%, 90rem);
+  margin: 0 auto;
+  padding: var(--lab-space-6) var(--lab-space-4) var(--lab-space-12);
+}
+.lab-shell[data-layout="stage"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--lab-space-5);
+}
+.lab-shell[data-layout="stage"] > * {
+  width: min(100%, 64rem);
+}
+/* A toolbar wrapped in a custom element keeps the width of its buttons. Zero specificity: projects override. */
+:where(.lab-shell[data-layout="stage"]) :where(.lab-toolbar) {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.lab-shell[data-layout="stage"] > .lab-toolbar {
+  width: auto;
+  max-width: 100%;
+}
+.lab-stage {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--lab-line);
+  border-radius: var(--lab-radius-lg);
+  background: var(--lab-surface-sunken);
+}
+.lab-stage__media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+/* Pair with lab-on-scene, so what floats over a picture keeps the dark palette in both themes. */
+.lab-stage__overlay {
+  position: absolute;
+  inset: auto 0 0;
+  padding: var(--lab-space-10) var(--lab-space-6) var(--lab-space-6);
+  /* The fade ends where the padding does: behind text and controls the sheet hides captions and picture. */
+  background: linear-gradient(transparent, #050708 var(--lab-space-10));
+}
+.lab-shell[data-layout="console"] {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr) 20rem;
+  align-items: start;
+  gap: var(--lab-space-4);
+}
+.lab-shell[data-layout="console"]:not(:has(> .lab-shell__side)) {
+  grid-template-columns: minmax(0, 1fr) 20rem;
+}
+.lab-shell__side,
+.lab-shell__main,
+.lab-shell__detail {
+  min-width: 0;
+}
+.lab-shell[data-layout="document"] {
+  max-width: 46rem;
+  padding-top: var(--lab-space-12);
+}
+.lab-sheet-control {
+  /* biome-ignore lint/complexity/noImportantStyles: the button's own display must not bring it back. */
+  display: none !important;
+}
+@media (max-width: 68.6875rem) {
+  .lab-shell[data-layout="console"] {
+    grid-template-columns: 13rem minmax(0, 1fr);
+  }
+  .lab-shell[data-layout="console"]:not(:has(> .lab-shell__side)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lab-shell[data-layout="console"] > .lab-shell__detail {
+    position: fixed;
+    z-index: 20;
+    inset: auto 0 0;
+    max-height: 80dvh;
+    overflow-y: auto;
+    border-radius: var(--lab-radius-lg) var(--lab-radius-lg) 0 0;
+    border-color: var(--lab-line-strong);
+    background: var(--lab-surface-raised);
+    box-shadow: 0 0 0 100vmax var(--lab-scrim);
+    visibility: hidden;
+    translate: 0 100%;
+    transition:
+      translate var(--lab-slow) var(--lab-ease),
+      visibility var(--lab-slow);
+  }
+  .lab-shell[data-layout="console"] > .lab-shell__detail[data-open="true"] {
+    visibility: visible;
+    translate: 0;
+    /* Visibility flips at once when opening, so focus can move into the sheet straight away. */
+    transition: translate var(--lab-slow) var(--lab-ease);
+  }
+  /* :not([hidden]) so that the attribute keeps winning over this !important. */
+  .lab-sheet-control:not([hidden]) {
+    /* biome-ignore lint/complexity/noImportantStyles: restores the control the rule above removed. */
+    display: inline-flex !important;
+  }
+}
+@media (max-width: 47.9375rem) {
+  .lab-shell {
+    padding-inline: var(--lab-space-3);
+  }
+  .lab-shell[data-layout="console"],
+  .lab-shell[data-layout="console"]:not(:has(> .lab-shell__side)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lab-stage__overlay {
+    position: static;
+    padding: var(--lab-space-4);
+    background: #050708;
+  }
+}

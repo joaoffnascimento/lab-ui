@@ -1,0 +1,152 @@
+.lab-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Any direct child is a row, custom elements included, which would otherwise be inline. */
+:where(.lab-list > *) {
+  display: block;
+}
+.lab-list > * + * {
+  border-top: 1px solid var(--lab-line);
+}
+.lab-list__row {
+  display: flex;
+  align-items: center;
+  gap: var(--lab-space-4);
+  width: 100%;
+  min-height: 3.5rem;
+  padding: var(--lab-space-3) var(--lab-space-5);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  text-decoration: none;
+}
+:is(a, button).lab-list__row {
+  cursor: pointer;
+  transition: background-color var(--lab-fast) var(--lab-ease);
+}
+:is(a, button).lab-list__row:hover {
+  background: color-mix(in srgb, var(--lab-text) 5%, transparent);
+}
+.lab-list .lab-list__row:focus-visible {
+  outline-offset: -2px;
+}
+.lab-list .lab-list__row:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+:is(a, button, div).lab-list__row:is([aria-current], [aria-selected="true"], [aria-pressed="true"]):not(
+  [aria-current="false"]
+) {
+  background: var(--lab-accent-soft);
+  box-shadow: inset 2px 0 0 var(--lab-accent-text);
+}
+.lab-list__main {
+  flex: 1;
+  min-width: 0;
+}
+/* A column of at least one width, so rows line up, that grows for up to three actions. */
+.lab-list__trailing {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--lab-space-1);
+  min-width: 8rem;
+}
+/* A row with actions: they sit beside the row, because a button cannot contain buttons. */
+.lab-list__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--lab-space-2);
+}
+.lab-list .lab-list__item > .lab-list__row.lab-list__row {
+  flex: 1 1 6rem;
+  width: auto;
+  min-width: 0;
+}
+.lab-list__item > .lab-list__trailing {
+  margin-inline-start: auto;
+  padding-inline-end: var(--lab-space-3);
+}
+.lab-list__item:has(> :is([aria-current], [aria-selected="true"]):not([aria-current="false"])) {
+  background: var(--lab-accent-soft);
+  box-shadow: inset 2px 0 0 var(--lab-accent-text);
+}
+.lab-list .lab-list__item > .lab-list__row[aria-current] {
+  background: transparent;
+  box-shadow: none;
+}
+.lab-list__title {
+  display: block;
+  overflow: hidden;
+  color: var(--lab-text-strong);
+  font-size: var(--lab-text-sm);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lab-list__meta {
+  display: block;
+  overflow: hidden;
+  color: var(--lab-muted);
+  font-family: var(--lab-font-mono);
+  font-size: var(--lab-text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Muted text loses contrast on the tint of a selected row. */
+:is([aria-current], [aria-selected="true"], [aria-pressed="true"]):not([aria-current="false"]) > * > .lab-list__meta,
+.lab-list__item:has(> [aria-current]:not([aria-current="false"])) .lab-list__meta {
+  color: var(--lab-text);
+}
+.lab-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--lab-text-sm);
+  text-align: start;
+}
+.lab-table th {
+  padding: var(--lab-space-3) var(--lab-space-4);
+  border-bottom: 1px solid var(--lab-line-strong);
+  color: var(--lab-muted);
+  font-family: var(--lab-font-mono);
+  font-size: var(--lab-text-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-align: start;
+  text-transform: uppercase;
+}
+.lab-table td {
+  height: var(--lab-space-12);
+  padding: var(--lab-space-2) var(--lab-space-4);
+  border-bottom: 1px solid var(--lab-line);
+}
+.lab-panel > .lab-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.lab-table tbody tr:hover {
+  background: color-mix(in srgb, var(--lab-text) 5%, transparent);
+}
+.lab-table tbody tr[aria-selected="true"] {
+  background: var(--lab-accent-soft);
+}
+.lab-table .lab-table__number {
+  font-family: var(--lab-font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+@media (max-width: 40rem) {
+  .lab-table .lab-table__optional {
+    display: none;
+  }
+  .lab-list__meta {
+    white-space: normal;
+  }
+  .lab-list__trailing {
+    min-width: 0;
+  }
+}

@@ -1,0 +1,48 @@
+.lab-details {
+  border: 1px solid var(--lab-line);
+  border-radius: var(--lab-radius-md);
+  background: var(--lab-surface);
+  font-size: var(--lab-text-sm);
+}
+.lab-details > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--lab-space-3);
+  min-height: var(--lab-target);
+  padding: 0 var(--lab-space-4);
+  border-radius: var(--lab-radius-md);
+  color: var(--lab-text-strong);
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+.lab-details > summary::-webkit-details-marker {
+  display: none;
+}
+.lab-details > summary:hover {
+  background: color-mix(in srgb, var(--lab-text) 5%, transparent);
+}
+/* A chevron from two borders, so that it needs no image and no extra markup. */
+.lab-details > summary::after {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid var(--lab-muted);
+  border-width: 0 1.75px 1.75px 0;
+  content: "";
+  translate: 0 -2px;
+  rotate: 45deg;
+  transition: rotate var(--lab-fast) var(--lab-ease);
+}
+.lab-details[open] > summary::after {
+  translate: 0 2px;
+  rotate: 225deg;
+}
+.lab-details__body {
+  padding: var(--lab-space-4);
+  border-top: 1px solid var(--lab-line);
+}
+.lab-details__body > * + * {
+  margin-top: var(--lab-space-3);
+}

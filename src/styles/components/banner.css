@@ -1,0 +1,34 @@
+.lab-banner {
+  --lab-banner-color: var(--lab-info);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lab-space-3);
+  min-height: 3.5rem;
+  padding: var(--lab-space-2) var(--lab-space-2) var(--lab-space-2) var(--lab-space-4);
+  border: 1px solid color-mix(in srgb, var(--lab-banner-color) 45%, transparent);
+  border-radius: var(--lab-radius-md);
+  background: color-mix(in srgb, var(--lab-banner-color) 8%, var(--lab-surface));
+  font-size: var(--lab-text-sm);
+}
+.lab-banner > .lab-icon {
+  color: var(--lab-banner-color);
+}
+.lab-banner__message {
+  flex: 1 1 10rem;
+}
+.lab-banner__message strong {
+  color: var(--lab-text-strong);
+}
+.lab-banner__action {
+  margin-inline-start: auto;
+}
+.lab-banner--ok {
+  --lab-banner-color: var(--lab-ok);
+}
+.lab-banner--warn {
+  --lab-banner-color: var(--lab-warn);
+}
+.lab-banner--danger {
+  --lab-banner-color: var(--lab-danger);
+}

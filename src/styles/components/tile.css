@@ -1,0 +1,195 @@
+.lab-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--lab-line);
+  border-radius: var(--lab-radius-md);
+  background: var(--lab-surface-raised);
+}
+.lab-tile__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* One's own camera reads as a mirror; what others receive is not flipped. */
+.lab-tile__media--mirrored {
+  scale: -1 1;
+}
+/* A screen share must not be cropped. */
+.lab-tile[data-presenting="true"] .lab-tile__media {
+  object-fit: contain;
+}
+.lab-tile[data-speaking="true"],
+.lab-tile[data-presenting="true"] {
+  border-color: var(--lab-accent-text);
+}
+/* Drawn above the media, which would cover an inset shadow. */
+.lab-tile[data-speaking="true"]::after {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--lab-accent-text);
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+}
+.lab-tile__bar {
+  position: absolute;
+  z-index: 1;
+  right: var(--lab-space-2);
+  bottom: var(--lab-space-2);
+  left: var(--lab-space-2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--lab-space-2);
+  pointer-events: none;
+}
+/* Opaque pills: a name has to be readable over any picture. */
+.lab-tile__name,
+.lab-tile__badge {
+  border-radius: var(--lab-radius-pill);
+  background: #050708;
+  color: var(--lab-text-strong);
+}
+.lab-tile__name {
+  overflow: hidden;
+  padding: var(--lab-space-1) var(--lab-space-3);
+  font-size: var(--lab-text-xs);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lab-tile__badges {
+  display: flex;
+  flex: none;
+  gap: var(--lab-space-1);
+  margin-inline-start: auto;
+}
+.lab-tile__badge {
+  display: grid;
+  place-items: center;
+  width: var(--lab-space-7);
+  height: var(--lab-space-7);
+}
+.lab-tile__badge .lab-icon {
+  width: 1rem;
+  height: 1rem;
+}
+.lab-tile__badge--ok {
+  color: var(--lab-ok);
+}
+.lab-tile__badge--warn {
+  color: var(--lab-warn);
+}
+.lab-tile__badge--danger {
+  color: var(--lab-danger);
+}
+.lab-tile__badge--accent {
+  background: var(--lab-accent);
+  color: var(--lab-accent-ink);
+}
+
+/* The grid keeps its own size, so people joining and leaving never move what is around it. */
+.lab-tile-grid {
+  --lab-cols: 1;
+  --lab-rows: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: var(--lab-space-2);
+  width: 100%;
+  /* The default leaves room for a top bar, a heading, a banner and a toolbar on the same screen. */
+  height: var(--lab-tile-grid-height, clamp(22rem, 100dvh - 22rem, 44rem));
+}
+.lab-tile-grid > .lab-tile {
+  width: calc((100% - (var(--lab-cols) - 1) * var(--lab-space-2)) / var(--lab-cols));
+  height: calc((100% - (var(--lab-rows) - 1) * var(--lab-space-2)) / var(--lab-rows));
+}
+.lab-tile-grid:has(> :nth-child(2)) {
+  --lab-cols: 2;
+}
+.lab-tile-grid:has(> :nth-child(3)) {
+  --lab-rows: 2;
+}
+.lab-tile-grid:has(> :nth-child(5)) {
+  --lab-cols: 3;
+}
+.lab-tile-grid:has(> :nth-child(7)) {
+  --lab-rows: 3;
+}
+.lab-tile-grid:has(> :nth-child(10)) {
+  --lab-cols: 4;
+}
+@media (max-width: 47.9375rem) {
+  .lab-tile-grid:has(> :nth-child(2)) {
+    --lab-cols: 1;
+    --lab-rows: 2;
+  }
+  .lab-tile-grid:has(> :nth-child(3)) {
+    --lab-cols: 2;
+  }
+  .lab-tile-grid:has(> :nth-child(5)) {
+    --lab-rows: 3;
+  }
+  .lab-tile-grid:has(> :nth-child(7)) {
+    --lab-cols: 3;
+  }
+  .lab-tile-grid:has(> :nth-child(10)) {
+    --lab-rows: 4;
+  }
+}
+/* Spotlight: one large tile for the screen share and a strip with everyone else. */
+.lab-tile-grid.lab-tile-grid--spotlight {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 7rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.lab-tile-grid--spotlight > .lab-tile {
+  width: 100%;
+  height: 100%;
+}
+.lab-tile-strip {
+  display: flex;
+  gap: var(--lab-space-2);
+  overflow-x: auto;
+}
+.lab-tile-strip > .lab-tile {
+  flex: 0 0 10rem;
+}
+.lab-tile-strip:focus-visible {
+  outline-offset: -2px;
+}
+/* A picture in a corner of the stage, such as one's own camera. At the top, away from what floats at the foot. */
+.lab-tile.lab-tile--floating {
+  position: absolute;
+  z-index: 2;
+  top: var(--lab-space-3);
+  right: var(--lab-space-3);
+  width: clamp(6rem, 24%, 14rem);
+  aspect-ratio: 4 / 3;
+  border-color: var(--lab-line-strong);
+}
+.lab-tile.lab-tile--floating.lab-tile--start {
+  right: auto;
+  left: var(--lab-space-3);
+}
+@media (max-width: 30rem) {
+  .lab-tile.lab-tile--floating {
+    top: var(--lab-space-2);
+    right: var(--lab-space-2);
+    width: 28%;
+  }
+  .lab-tile.lab-tile--floating.lab-tile--start {
+    left: var(--lab-space-2);
+  }
+  .lab-tile--floating .lab-tile__name {
+    padding-inline: var(--lab-space-2);
+  }
+}
