@@ -1,0 +1,159 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:where(html) {
+  background: var(--lab-bg);
+  scrollbar-color: var(--lab-line-strong) transparent;
+  text-size-adjust: 100%;
+}
+:where(body) {
+  /* Keeps the margin of a first child inside, which would otherwise push a full height page into scrolling. */
+  display: flow-root;
+  position: relative;
+  min-height: 100dvh;
+  margin: 0;
+  color: var(--lab-text);
+  font-family: var(--lab-font-sans);
+  font-size: var(--lab-text-md);
+  line-height: 1.55;
+  isolation: isolate;
+  -webkit-font-smoothing: antialiased;
+}
+/* The grid and the glow live behind everything and fade out, so content never competes with them. */
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--lab-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--lab-grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  content: "";
+  mask-image: radial-gradient(120% 90% at 50% 0%, #000 20%, transparent 78%);
+  pointer-events: none;
+}
+body::after {
+  position: fixed;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 60vh;
+  background: radial-gradient(60% 100% at 50% 0%, var(--lab-accent-soft), transparent 70%);
+  content: "";
+  opacity: 0.55;
+  pointer-events: none;
+}
+:where(h1, h2, h3, h4) {
+  margin: 0;
+  color: var(--lab-text-strong);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+:where(h1) {
+  font-size: var(--lab-text-2xl);
+}
+:where(h2) {
+  font-size: var(--lab-text-xl);
+}
+:where(h3) {
+  font-size: var(--lab-text-lg);
+}
+:where(h4) {
+  font-size: var(--lab-text-md);
+}
+:where(p, ul, ol, figure, dl) {
+  margin: 0;
+}
+:where(p) {
+  text-wrap: pretty;
+}
+:where(a) {
+  color: var(--lab-accent-text);
+  text-underline-offset: 0.2em;
+}
+:where(button, input, select, textarea) {
+  color: inherit;
+  font: inherit;
+}
+:where(code, kbd, samp, pre) {
+  font-family: var(--lab-font-mono);
+}
+:where(img, svg, video, canvas) {
+  display: block;
+  max-width: 100%;
+}
+::selection {
+  background: var(--lab-accent);
+  color: var(--lab-accent-ink);
+}
+:focus-visible {
+  outline: 2px solid var(--lab-accent-text);
+  outline-offset: 2px;
+}
+[hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: an element with a display rule must still hide. */
+  display: none !important;
+}
+.lab-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.lab-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lab-space-4);
+}
+.lab-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lab-space-3);
+}
+.lab-grow {
+  flex: 1;
+  min-width: 0;
+}
+.lab-mono {
+  font-family: var(--lab-font-mono);
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+}
+.lab-muted {
+  color: var(--lab-muted);
+}
+/* A live region has to be in the page before its message. Empty, it takes no room but stays announced. */
+.lab-live:empty,
+.lab-live:has(> .lab-live__text:empty) {
+  position: absolute;
+  width: 1px;
+  min-height: 0;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* A control nobody can see must not take the focus. */
+.lab-live:has(> .lab-live__text:empty) :is(a, button) {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: the reader's choice outranks every component. */
+    animation: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: the reader's choice outranks every component. */
+    transition: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: the reader's choice outranks every component. */
+    scroll-behavior: auto !important;
+  }
+}

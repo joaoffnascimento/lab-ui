@@ -1,0 +1,87 @@
+/* :where() keeps the specificity at zero, so a project's :root overrides a token whatever the load order. */
+:where(:root) {
+  /* Dark until the reader picks light, whatever the system prefers. */
+  color-scheme: dark;
+  --lab-accent: #5eead4;
+  /* How wide a conversation gets in a wide panel. */
+  --lab-reading: 44rem;
+}
+/* A scene is dark whatever the page is. The tokens are declared on it again because build tools may
+   lower light-dark() to values fixed where they are declared, which inheritance alone would not redo. */
+:where(:root, .lab-on-scene, .lab-tile__badge) {
+  --lab-bg: light-dark(#f6f7f9, #07090a);
+  --lab-surface: light-dark(#ffffff, #0c1012);
+  --lab-surface-raised: light-dark(#ffffff, #11171a);
+  --lab-surface-sunken: light-dark(#eef0f4, #050708);
+  --lab-line: light-dark(#dfe3e9, #1a2327);
+  --lab-line-strong: light-dark(#c5ccd6, #2a373c);
+  /* Outlines of form controls need 3:1 against what is behind them; dividers do not. */
+  --lab-line-field: light-dark(#7c8594, #5f7078);
+  --lab-text: light-dark(#0c0e11, #d5e1da);
+  --lab-text-strong: light-dark(#0c0e11, #f2f7f4);
+  --lab-muted: light-dark(#5c6370, #7d8b84);
+
+  --lab-ok: light-dark(#0a7040, #3df58a);
+  --lab-warn: light-dark(#855500, #f2b33d);
+  --lab-danger: light-dark(#b92525, #ff6b6b);
+  --lab-info: light-dark(#17649f, #8ecbff);
+
+  /* Clamping the OKLCH lightness keeps any accent above 4.5:1 against the page while keeping its hue. */
+  --lab-accent-text: light-dark(
+    oklch(from var(--lab-accent) min(l, 0.47) c h),
+    oklch(from var(--lab-accent) max(l, 0.74) c h)
+  );
+  /* Black on light accents, white on dark ones: the threshold sits where both inks pass 4.5:1. */
+  --lab-accent-ink: oklch(from var(--lab-accent) clamp(0, (0.6 - l) * 1000, 1) 0 0);
+  --lab-accent-soft: color-mix(in srgb, var(--lab-accent) 12%, transparent);
+  --lab-accent-line: color-mix(in srgb, var(--lab-accent) 42%, transparent);
+  --lab-grid: light-dark(rgb(12 14 17 / 0.045), color-mix(in srgb, var(--lab-accent) 7%, transparent));
+  --lab-scrim: light-dark(rgb(12 14 17 / 0.4), rgb(0 0 0 / 0.66));
+
+  --lab-font-sans: "Instrument Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --lab-font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --lab-text-xs: 0.75rem;
+  --lab-text-sm: 0.875rem;
+  --lab-text-md: 1rem;
+  --lab-text-lg: 1.125rem;
+  --lab-text-xl: 1.5rem;
+  --lab-text-2xl: 2rem;
+  --lab-text-3xl: 3rem;
+  --lab-text-display: clamp(3rem, 1.75rem + 5vw, 5rem);
+
+  --lab-space-1: 0.25rem;
+  --lab-space-2: 0.5rem;
+  --lab-space-3: 0.75rem;
+  --lab-space-4: 1rem;
+  --lab-space-5: 1.25rem;
+  --lab-space-6: 1.5rem;
+  --lab-space-7: 1.75rem;
+  --lab-space-8: 2rem;
+  --lab-space-9: 2.25rem;
+  --lab-space-10: 2.5rem;
+  --lab-space-11: 2.75rem;
+  --lab-space-12: 3rem;
+
+  --lab-radius-sm: 8px;
+  --lab-radius-md: 12px;
+  --lab-radius-lg: 20px;
+  --lab-radius-pill: 999px;
+
+  --lab-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --lab-fast: 150ms;
+  --lab-slow: 280ms;
+
+  --lab-target: var(--lab-space-11);
+}
+:where(.lab-on-scene) {
+  color-scheme: dark;
+  color: var(--lab-text);
+}
+/* Badges are dark pills wherever they are placed, so their tones come from the dark palette. */
+:where(.lab-tile__badge) {
+  color-scheme: dark;
+}
+:where(:root[data-theme="light"]) {
+  color-scheme: light;
+}
