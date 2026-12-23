@@ -1,0 +1,221 @@
+/* What a project would keep in its theme.css: its accent and the little that is unique to it. */
+:root {
+  --lab-accent: #5eead4;
+}
+.page-header {
+  padding: var(--lab-space-12) 0 var(--lab-space-8);
+}
+.page-header .lab-display {
+  margin-top: var(--lab-space-4);
+}
+.page-header .lab-lede {
+  margin-top: var(--lab-space-4);
+}
+.sections {
+  display: grid;
+  gap: var(--lab-space-12);
+}
+.section > .lab-eyebrow {
+  margin-bottom: var(--lab-space-4);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  align-items: start;
+  gap: var(--lab-space-4);
+}
+.grid--narrow {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+}
+.specimen {
+  display: grid;
+  gap: var(--lab-space-4);
+  align-content: start;
+}
+.swatch {
+  display: grid;
+  gap: var(--lab-space-2);
+  font-size: var(--lab-text-xs);
+}
+.swatch__color {
+  height: var(--lab-space-12);
+  border: 1px solid var(--lab-line-strong);
+  border-radius: var(--lab-radius-md);
+}
+.icon-tile {
+  display: grid;
+  justify-items: center;
+  gap: var(--lab-space-2);
+  padding: var(--lab-space-4) var(--lab-space-2);
+  border: 1px solid var(--lab-line);
+  border-radius: var(--lab-radius-md);
+  color: var(--lab-muted);
+  font-family: var(--lab-font-mono);
+  font-size: var(--lab-text-xs);
+}
+.icon-tile .lab-icon {
+  color: var(--lab-text-strong);
+}
+.accent-picker {
+  width: auto;
+}
+.accent-picker .lab-field__control {
+  width: 7.5rem;
+  border-radius: var(--lab-radius-pill);
+}
+.stage-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--lab-space-4);
+}
+.question {
+  display: grid;
+  gap: var(--lab-space-4);
+}
+.question__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--lab-space-4);
+}
+.question__choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--lab-space-3);
+}
+.question__choices .lab-button {
+  justify-content: space-between;
+}
+.playbar {
+  display: grid;
+  gap: var(--lab-space-3);
+}
+.playbar__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lab-space-2);
+}
+.playbar__volume {
+  width: 8rem;
+}
+.playbar__time {
+  flex: 1 0 auto;
+  white-space: nowrap;
+}
+.upload-progress {
+  margin-top: var(--lab-space-2);
+}
+.detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--lab-space-3);
+}
+.detail-head .lab-title {
+  font-size: var(--lab-text-lg);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 47.9375rem) {
+  .page-header {
+    padding-top: var(--lab-space-8);
+  }
+  .question__choices .lab-button {
+    white-space: normal;
+  }
+  /* Phones have their own volume keys. */
+  .playbar__volume,
+  .playbar__mute {
+    display: none;
+  }
+}
+.room-picker {
+  display: flex;
+  justify-content: center;
+  gap: var(--lab-space-2);
+  padding-top: var(--lab-space-4);
+}
+.room-picker a[aria-current="true"] {
+  border-color: var(--lab-accent-line);
+  background: var(--lab-accent-soft);
+  color: var(--lab-text-strong);
+}
+.room-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--lab-space-3);
+}
+/* As tall as the call beside it, however long the conversation gets. */
+.room-chat {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  height: 0;
+  min-height: 100%;
+}
+.room-chat .lab-messages {
+  flex: 1;
+}
+.room-composer {
+  padding: var(--lab-space-2) var(--lab-space-3) var(--lab-space-3);
+}
+.room-stage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  gap: var(--lab-space-4);
+  margin: 0;
+  padding: var(--lab-space-8) var(--lab-space-4);
+  list-style: none;
+}
+.room-speaker {
+  display: grid;
+  justify-items: center;
+  gap: var(--lab-space-2);
+  min-width: 0;
+}
+.room-speaker .lab-avatar {
+  margin-bottom: var(--lab-space-2);
+}
+@media (max-width: 68.6875rem) {
+  .room-chat {
+    height: 75dvh;
+    min-height: 0;
+  }
+}
+/* The picker above the room takes its share of the screen too. */
+.room .lab-tile-grid {
+  --lab-tile-grid-height: clamp(22rem, 100dvh - 27rem, 44rem);
+}
+.room .lab-shell {
+  padding-block: var(--lab-space-4);
+}
+/* On a phone the heading and the banner take two lines each. */
+@media (max-width: 47.9375rem) {
+  .room .lab-tile-grid {
+    --lab-tile-grid-height: clamp(22rem, 100dvh - 31rem, 44rem);
+  }
+}
+.phone {
+  max-width: 22rem;
+}
+.phone .lab-topbar {
+  position: static;
+  width: 100%;
+  margin: 0;
+}
+.specimen .lab-tile-grid {
+  --lab-tile-grid-height: 18rem;
+}
+/* The room picker sits above the chat. */
+.room .lab-shell--fill {
+  --lab-fill-height: calc(100dvh - 9rem);
+}
+@media (max-width: 47.9375rem) {
+  .room .lab-shell--fill {
+    --lab-fill-height: calc(100dvh - 11.5rem);
+  }
+}
