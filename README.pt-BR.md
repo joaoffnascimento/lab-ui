@@ -2,6 +2,15 @@
 
 Sistema de design dos projetos do laboratório: tokens, estilos base, componentes em classes CSS, ícones, fontes hospedadas no pacote e alguns auxiliares de DOM. Sem framework e compatível com política de segurança de conteúdo estrita. Decisão: [ADR-0020](docs/adr/0020-share-the-visual-language-through-a-design-system-package.md) (em inglês).
 
+## Como fica
+
+A demonstração tem uma tela realista por layout. `pnpm showcase` a serve na sua máquina.
+
+| | |
+|---|---|
+| ![Um palco de vídeo com a pergunta sobre a base do vídeo e a barra de controles embaixo](docs/img/stage-dark-1440.png) | ![Um console com a biblioteca, os envios em andamento e o painel de detalhes](docs/img/console-dark-1440.png) |
+| ![Uma chamada de vídeo com cinco ladrilhos, a faixa de gravação, a barra de controles fixada e a conversa](docs/img/room-call-dark-1440.png) | ![Uma sala de áudio com quem fala no palco, a plateia em lista e a fila de mãos levantadas](docs/img/room-audio-dark-1440.png) |
+
 ## Uso
 
 ```json

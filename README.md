@@ -2,6 +2,15 @@
 
 Design system of the lab projects: tokens, base styles, components as CSS classes, icons, self-hosted fonts and a few DOM helpers. No framework, works under a strict content security policy. Decision: [ADR-0020](docs/adr/0020-share-the-visual-language-through-a-design-system-package.md).
 
+## What it looks like
+
+The showcase has one realistic screen per layout. `pnpm showcase` serves it locally.
+
+| | |
+|---|---|
+| ![A video stage with the question laid over the base of the video and a control bar under it](docs/img/stage-dark-1440.png) | ![A console with a library, uploads in progress and a detail panel](docs/img/console-dark-1440.png) |
+| ![A video call with five tiles, a recording banner, a docked toolbar and a chat panel](docs/img/room-call-dark-1440.png) | ![An audio room with speakers on stage, an audience list and a queue of raised hands](docs/img/room-audio-dark-1440.png) |
+
 ## Use
 
 ```json
