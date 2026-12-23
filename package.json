@@ -1,0 +1,96 @@
+{
+  "name": "@joaoffnascimento/lab-ui",
+  "version": "0.3.1",
+  "description": "Design system of the lab projects: tokens, components, icons and fonts for plain DOM and custom elements.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.15.0",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "files": [
+    "dist",
+    "ASSETS.md",
+    "CHANGELOG.md",
+    "README.pt-BR.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles/lab.css",
+    "./fonts.css": "./dist/styles/fonts.css",
+    "./tokens.css": "./dist/styles/tokens.css",
+    "./base.css": "./dist/styles/base.css",
+    "./components.css": "./dist/styles/components.css",
+    "./package.json": "./package.json",
+    "./dom": {
+      "types": "./dist/dom.d.ts",
+      "default": "./dist/dom.js"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "default": "./dist/element.js"
+    },
+    "./theme": {
+      "types": "./dist/theme.d.ts",
+      "default": "./dist/theme.js"
+    },
+    "./toast": {
+      "types": "./dist/toast.d.ts",
+      "default": "./dist/toast.js"
+    },
+    "./icons": {
+      "types": "./dist/icons.d.ts",
+      "default": "./dist/icons.js"
+    },
+    "./sheet": {
+      "types": "./dist/sheet.d.ts",
+      "default": "./dist/sheet.js"
+    },
+    "./slider": {
+      "types": "./dist/slider.d.ts",
+      "default": "./dist/slider.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "lint": "biome ci .",
+    "format": "biome check --write .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:unit": "vitest run --project unit",
+    "test:coverage": "vitest run --project unit --coverage",
+    "test:layout": "ts-toolchain test-layout",
+    "verify": "pnpm lint && pnpm typecheck && pnpm test:layout && pnpm test:coverage",
+    "audit": "pnpm audit --audit-level high",
+    "build": "node scripts/clean.ts && tsc -p tsconfig.build.json && node scripts/copy-assets.ts",
+    "showcase": "pnpm build && vite build showcase && vite preview showcase",
+    "showcase:build": "pnpm build && vite build showcase",
+    "test:a11y": "pnpm showcase:build && playwright test",
+    "capture": "pnpm showcase:build && node scripts/capture-showcase.ts",
+    "pack:tarball": "pnpm build && pnpm pack --pack-destination artifacts",
+    "test:consumer": "node scripts/test-consumer.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "2.6.11",
+    "@commitlint/cli": "^21.3.0",
+    "@fontsource-variable/instrument-sans": "^5.2.0",
+    "@fontsource-variable/jetbrains-mono": "^5.2.0",
+    "@joaoffnascimento/ts-toolchain": "file:vendor/joaoffnascimento-ts-toolchain-2.1.0.tgz",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "happy-dom": "^21.0.4",
+    "semantic-release": "^26.0.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

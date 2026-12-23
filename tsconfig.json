@@ -1,0 +1,9 @@
+{
+  "extends": "@joaoffnascimento/ts-toolchain/tsconfig/browser.json",
+  "compilerOptions": {
+    "types": ["node", "vite/client"],
+    "paths": { "@joaoffnascimento/lab-ui": ["./src/index.ts"] }
+  },
+  "include": ["src", "scripts", "showcase", "e2e/showcase", "*.config.ts"],
+  "exclude": ["showcase/dist", "e2e/consumer"]
+}

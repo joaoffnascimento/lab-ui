@@ -1,0 +1,13 @@
+{
+  "extends": "@joaoffnascimento/ts-toolchain/tsconfig/browser.json",
+  "compilerOptions": {
+    "types": [],
+    "noEmit": false,
+    "declaration": true,
+    "rootDir": "src",
+    "outDir": "dist",
+    "rewriteRelativeImportExtensions": true
+  },
+  "include": ["src"],
+  "exclude": ["src/__tests__"]
+}
