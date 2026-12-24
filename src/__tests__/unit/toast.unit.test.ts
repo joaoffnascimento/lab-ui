@@ -41,6 +41,29 @@ describe('createToaster', () => {
     expect([stayed, region()?.children.length]).toEqual([1, 0]);
   });
 
+  it.each([Number.POSITIVE_INFINITY, 2 ** 31])('should stay until closed when the duration is %s', (duration) => {
+    createToaster({ closeLabel: 'Close', duration }).show({ message: 'Saved' });
+
+    vi.advanceTimersByTime(60_000);
+
+    expect(region()?.children).toHaveLength(1);
+  });
+
+  it('should give the focus back when it is closed from the keyboard', () => {
+    const origin = document.createElement('button');
+    document.body.append(origin);
+    createToaster({ closeLabel: 'Close' }).show({ message: 'Saved' });
+    const close = document.querySelector<HTMLButtonElement>('[aria-label="Close"]');
+    origin.focus();
+
+    close?.dispatchEvent(new FocusEvent('focusin', { bubbles: true, relatedTarget: origin }));
+    close?.focus();
+    close?.dispatchEvent(new FocusEvent('focusin', { bubbles: true, relatedTarget: close }));
+    close?.click();
+
+    expect(document.activeElement).toBe(origin);
+  });
+
   it.each([
     ['pointer', 'pointerenter', 'pointerleave'],
     ['focus', 'focusin', 'focusout'],

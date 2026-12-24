@@ -13,6 +13,7 @@ export interface IToasterOptions {
   /** Accessible name of the close button, in the language of the page. */
   readonly closeLabel: string;
   readonly container?: HTMLElement;
+  /** Milliseconds; `Infinity` keeps every message until it is closed. */
   readonly duration?: number;
 }
 
@@ -22,6 +23,8 @@ export interface IToaster {
 }
 
 const DEFAULT_DURATION_MS = 5000;
+// setTimeout holds a 32-bit delay and fires at once above it.
+const MAX_DURATION_MS = 2 ** 31 - 1;
 const TONE_ICONS: Record<EToastTone, EIconName> = { info: 'info', ok: 'check', warn: 'alert', danger: 'alert' };
 
 function createToast(toast: IToast, closeLabel: string) {
@@ -43,18 +46,36 @@ function expire(element: HTMLElement, duration: number, dismiss: () => void): vo
   element.addEventListener('focusout', () => countdown.release('focus'));
 }
 
+// Removing the focused button would send a keyboard reader back to the top of the page.
+function createDismiss(element: HTMLElement): () => void {
+  let origin: EventTarget | null = null;
+  element.addEventListener('focusin', (event) => {
+    if (!element.contains(event.relatedTarget as Node | null)) {
+      origin = event.relatedTarget;
+    }
+  });
+  return () => {
+    const hadFocus = element.contains(document.activeElement);
+    element.remove();
+    if (hadFocus && origin instanceof HTMLElement) {
+      origin.focus();
+    }
+  };
+}
+
 export function createToaster(options: IToasterOptions): IToaster {
   // The region has to exist before the first message, or screen readers miss it.
   const region = h('div', { class: 'lab-toasts', role: 'status', 'aria-live': 'polite' });
   (options.container ?? document.body).append(region);
+  const duration = options.duration ?? DEFAULT_DURATION_MS;
   const show = (toast: IToast) => {
     const { element, close } = createToast(toast, options.closeLabel);
-    const dismiss = () => element.remove();
+    const dismiss = createDismiss(element);
     close.addEventListener('click', dismiss);
     region.append(element);
     // A failure stays until the reader closes it.
-    if (toast.tone !== 'danger') {
-      expire(element, options.duration ?? DEFAULT_DURATION_MS, dismiss);
+    if (toast.tone !== 'danger' && duration <= MAX_DURATION_MS) {
+      expire(element, duration, dismiss);
     }
     return dismiss;
   };
