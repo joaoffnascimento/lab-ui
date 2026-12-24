@@ -1,6 +1,6 @@
 {
   "name": "@joaoffnascimento/lab-ui",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Design system of the lab projects: tokens, components, icons and fonts for plain DOM and custom elements.",
   "keywords": [
     "design-system",

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.2
+
+Compatible with 0.3.1.
+
+- Fixed: `syncList` left nodes behind when two items shared a key, one more on every update, and when the container already had more than one child of its own.
+- Fixed: `createSheet` lost the focus when the first control of the panel was disabled or hidden.
+- Fixed: `open()` on a wide screen made the whole page inert; now it does nothing there, because the panel is part of the page.
+- Fixed: toasts could not be read or closed while a sheet was open.
+- Fixed: closing a toast from the keyboard sent the focus to the top of the page; it goes back to where it was.
+- Fixed: `duration: Infinity` removed the toast at once; it keeps the message until it is closed.
+- Fixed: the package can be imported where there is no DOM, for example on a server.
+- The package no longer asks for a Node version: it runs in the browser.
+
 ## 0.3.1
 
 Compatible with 0.3.0.
