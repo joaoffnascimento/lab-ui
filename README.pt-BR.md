@@ -1,6 +1,6 @@
 # @joaoffnascimento/lab-ui
 
-Sistema de design dos projetos do laboratório: tokens, estilos base, componentes em classes CSS, ícones, fontes hospedadas no pacote e alguns auxiliares de DOM. Sem framework e compatível com política de segurança de conteúdo estrita. Decisão: [ADR-0020](docs/adr/0020-share-the-visual-language-through-a-design-system-package.md) (em inglês).
+Sistema de design dos projetos do laboratório: tokens, estilos base, componentes em classes CSS, ícones, fontes hospedadas no pacote e alguns auxiliares de DOM. Sem framework e compatível com política de segurança de conteúdo estrita. Decisão: [ADR-0020](https://github.com/joaoffnascimento/lab-ui/blob/main/docs/adr/0020-share-the-visual-language-through-a-design-system-package.md) (em inglês).
 
 ## Como fica
 
@@ -8,13 +8,13 @@ A demonstração tem uma tela realista por layout. `pnpm showcase` a serve na su
 
 | | |
 |---|---|
-| ![Um palco de vídeo com a pergunta sobre a base do vídeo e a barra de controles embaixo](docs/img/stage-dark-1440.png) | ![Um console com a biblioteca, os envios em andamento e o painel de detalhes](docs/img/console-dark-1440.png) |
-| ![Uma chamada de vídeo com cinco ladrilhos, a faixa de gravação, a barra de controles fixada e a conversa](docs/img/room-call-dark-1440.png) | ![Uma sala de áudio com quem fala no palco, a plateia em lista e a fila de mãos levantadas](docs/img/room-audio-dark-1440.png) |
+| ![Um palco de vídeo com a pergunta sobre a base do vídeo e a barra de controles embaixo](https://github.com/joaoffnascimento/lab-ui/raw/main/docs/img/stage-dark-1440.png) | ![Um console com a biblioteca, os envios em andamento e o painel de detalhes](https://github.com/joaoffnascimento/lab-ui/raw/main/docs/img/console-dark-1440.png) |
+| ![Uma chamada de vídeo com cinco ladrilhos, a faixa de gravação, a barra de controles fixada e a conversa](https://github.com/joaoffnascimento/lab-ui/raw/main/docs/img/room-call-dark-1440.png) | ![Uma sala de áudio com quem fala no palco, a plateia em lista e a fila de mãos levantadas](https://github.com/joaoffnascimento/lab-ui/raw/main/docs/img/room-audio-dark-1440.png) |
 
 ## Uso
 
-```json
-{ "dependencies": { "@joaoffnascimento/lab-ui": "file:../../vendor/joaoffnascimento-lab-ui-0.3.1.tgz" } }
+```bash
+npm install @joaoffnascimento/lab-ui
 ```
 
 ```ts
@@ -214,33 +214,6 @@ Layout helpers: `lab-stack`, `lab-row`, `lab-grow`, `lab-mono`, `lab-muted`, `la
 - Os layouts estreitos usam 768 px e 1100 px; `lab-sheet-control` só aparece onde o detalhe é folha.
 - Controles deslizantes e contagens precisam de `aria-label`; botão só com ícone precisa de rótulo no idioma da página.
 - Ferramentas de build podem reescrever `light-dark()`; troque o tema sempre no `<html>`.
-
-## Remendos que deixam de ser necessários (0.3.0)
-
-Remova cada regra e olhe a tela: o projeto pode ter ajustado mais do que o pacote faz.
-
-| Projeto | Remendo | No lugar |
-|---|---|---|
-| streamdrive | `.sd-rows > * + *`, `.sd-rows > *` | `lab-list` (filhos diretos) |
-| streamdrive | `.sd-row`, `.sd-row:has(…)`, `.sd-row > .lab-list__row`, `.sd-row-actions` | `lab-list__item` + `lab-list__trailing` |
-| streamdrive | "Rename" / "Renomear" text | `icon('edit')` |
-| walkie-tty | `tt-room .lab-shell…`, `tt-message-list`, `.tt-room__stream` flex chain | `lab-shell--fill` |
-| walkie-tty | `.tt-people { order: -1 }` + columns | `lab-shell__detail--start` |
-| walkie-tty | `[hidden] { display: none }` | `hidden` já vence |
-| onair | `.lab-shell[data-layout="stage"] > onair-player { width: auto }`, `.onair-controls` radius | `lab-toolbar` |
-| onair | `.onair-console .lab-list__trailing { width: auto }` | `lab-list__trailing` cresce |
-| meet-rooms | `.lab-icon-button[data-on]`, `[data-off]` | mesmos atributos, agora no pacote |
-| meet-rooms | `.mr-lobby__content > .lab-field__error…` | `lab-banner--danger lab-live` |
-| meet-rooms | `.mr-tile--mirrored` | `lab-tile__media--mirrored` |
-| meet-rooms | `.mr-settings summary` | `lab-details` |
-| meet-rooms | `.mr-alone:empty` | `lab-live` |
-| meet-rooms | `.mr-chat-panel` height/flex | `lab-shell--fill` |
-| open-mic | `om-audio-gate p:empty` | `lab-live` |
-| telekinesis | `.tk-alert:empty, .tk-notice:empty` | `lab-live` |
-| telekinesis | `.tk-mirrored` (tiles) | `lab-tile__media--mirrored` |
-| telekinesis | `.tk-brand` (< 30rem) | `lab-topbar__name` |
-| telekinesis | `tk-camera-preview` position and size | `lab-tile--floating` |
-| plot-twist | `.twist-option .lab-chip`, `twist-choice-overlay` gradient | desde a 0.2.0 |
 
 ## Desenvolvimento
 

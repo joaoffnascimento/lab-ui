@@ -1,6 +1,6 @@
 # @joaoffnascimento/lab-ui
 
-Design system of the lab projects: tokens, base styles, components as CSS classes, icons, self-hosted fonts and a few DOM helpers. No framework, works under a strict content security policy. Decision: [ADR-0020](docs/adr/0020-share-the-visual-language-through-a-design-system-package.md).
+Design system of the lab projects: tokens, base styles, components as CSS classes, icons, self-hosted fonts and a few DOM helpers. No framework, works under a strict content security policy. Decision: [ADR-0020](https://github.com/joaoffnascimento/lab-ui/blob/main/docs/adr/0020-share-the-visual-language-through-a-design-system-package.md).
 
 ## What it looks like
 
@@ -8,13 +8,13 @@ The showcase has one realistic screen per layout. `pnpm showcase` serves it loca
 
 | | |
 |---|---|
-| ![A video stage with the question laid over the base of the video and a control bar under it](docs/img/stage-dark-1440.png) | ![A console with a library, uploads in progress and a detail panel](docs/img/console-dark-1440.png) |
-| ![A video call with five tiles, a recording banner, a docked toolbar and a chat panel](docs/img/room-call-dark-1440.png) | ![An audio room with speakers on stage, an audience list and a queue of raised hands](docs/img/room-audio-dark-1440.png) |
+| ![A video stage with the question laid over the base of the video and a control bar under it](https://github.com/joaoffnascimento/lab-ui/raw/main/docs/img/stage-dark-1440.png) | ![A console with a library, uploads in progress and a detail panel](https://github.com/joaoffnascimento/lab-ui/raw/main/docs/img/console-dark-1440.png) |
+| ![A video call with five tiles, a recording banner, a docked toolbar and a chat panel](https://github.com/joaoffnascimento/lab-ui/raw/main/docs/img/room-call-dark-1440.png) | ![An audio room with speakers on stage, an audience list and a queue of raised hands](https://github.com/joaoffnascimento/lab-ui/raw/main/docs/img/room-audio-dark-1440.png) |
 
 ## Use
 
-```json
-{ "dependencies": { "@joaoffnascimento/lab-ui": "file:../../vendor/joaoffnascimento-lab-ui-0.3.1.tgz" } }
+```bash
+npm install @joaoffnascimento/lab-ui
 ```
 
 ```ts
@@ -214,33 +214,6 @@ Layout helpers: `lab-stack`, `lab-row`, `lab-grow`, `lab-mono`, `lab-muted`, `la
 - The narrow layouts use 768 px and 1100 px; `lab-sheet-control` shows only where the detail is a sheet.
 - A range or a countdown needs an `aria-label`; an icon button needs a label in the language of the page.
 - Build tools may lower `light-dark()`; keep theme switching on `<html>`.
-
-## Workarounds that can go (0.3.0)
-
-Remove each rule, then look at the screen: a project may have tuned more than the package does.
-
-| Project | Workaround | Instead |
-|---|---|---|
-| streamdrive | `.sd-rows > * + *`, `.sd-rows > *` | `lab-list` (direct children) |
-| streamdrive | `.sd-row`, `.sd-row:has(…)`, `.sd-row > .lab-list__row`, `.sd-row-actions` | `lab-list__item` + `lab-list__trailing` |
-| streamdrive | "Rename" / "Renomear" text | `icon('edit')` |
-| walkie-tty | `tt-room .lab-shell…`, `tt-message-list`, `.tt-room__stream` flex chain | `lab-shell--fill` |
-| walkie-tty | `.tt-people { order: -1 }` + columns | `lab-shell__detail--start` |
-| walkie-tty | `[hidden] { display: none }` | `hidden` wins |
-| onair | `.lab-shell[data-layout="stage"] > onair-player { width: auto }`, `.onair-controls` radius | `lab-toolbar` |
-| onair | `.onair-console .lab-list__trailing { width: auto }` | `lab-list__trailing` grows |
-| meet-rooms | `.lab-icon-button[data-on]`, `[data-off]` | same attributes, now in the package |
-| meet-rooms | `.mr-lobby__content > .lab-field__error…` | `lab-banner--danger lab-live` |
-| meet-rooms | `.mr-tile--mirrored` | `lab-tile__media--mirrored` |
-| meet-rooms | `.mr-settings summary` | `lab-details` |
-| meet-rooms | `.mr-alone:empty` | `lab-live` |
-| meet-rooms | `.mr-chat-panel` height/flex | `lab-shell--fill` |
-| open-mic | `om-audio-gate p:empty` | `lab-live` |
-| telekinesis | `.tk-alert:empty, .tk-notice:empty` | `lab-live` |
-| telekinesis | `.tk-mirrored` (tiles) | `lab-tile__media--mirrored` |
-| telekinesis | `.tk-brand` (< 30rem) | `lab-topbar__name` |
-| telekinesis | `tk-camera-preview` position and size | `lab-tile--floating` |
-| plot-twist | `.twist-option .lab-chip`, `twist-choice-overlay` gradient | since 0.2.0 |
 
 ## Development
 
