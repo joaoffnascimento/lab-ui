@@ -82,6 +82,33 @@ describe('syncList', () => {
     expect(listOf(container)).toEqual(['a']);
   });
 
+  it('should drop every child it did not create, not only the last', () => {
+    const container = h('ul', {}, [h('li'), h('li'), h('li')]);
+
+    syncList(container, ['a'], options);
+
+    expect(listOf(container)).toEqual(['a']);
+  });
+
+  it('should not grow on each update when two items share a key', () => {
+    const container = h('ul');
+
+    syncList(container, ['a', 'a'], options);
+    syncList(container, ['a', 'a'], options);
+    syncList(container, ['a', 'a'], options);
+
+    expect(listOf(container)).toEqual(['a', 'a']);
+  });
+
+  it('should empty the container when there are no items', () => {
+    const container = h('ul');
+    syncList(container, ['a', 'b'], options);
+
+    syncList(container, [], options);
+
+    expect(container.children).toHaveLength(0);
+  });
+
   it('should update every item when an updater is given', () => {
     const container = h('ul');
 

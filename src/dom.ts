@@ -67,7 +67,8 @@ export function syncList<TItem, TElement extends Element>(
       container.insertBefore(element, container.children[index] ?? null);
     }
   });
-  for (const stale of existing.values()) {
-    stale.remove();
+  // Every item is in place by now, so whatever is left at the end is stale, with or without a key.
+  while (container.children.length > items.length) {
+    container.lastElementChild?.remove();
   }
 }
