@@ -5,8 +5,11 @@ export class NotConnectedError extends Error {
   }
 }
 
+// Outside a browser there is no HTMLElement; the fallback only lets the package be imported there.
+const ElementBase: typeof HTMLElement = globalThis.HTMLElement ?? (class {} as unknown as typeof HTMLElement);
+
 /** A custom element that builds its nodes once and then only updates them. */
-export abstract class LabElement<TState, TContext = undefined> extends HTMLElement {
+export abstract class LabElement<TState, TContext = undefined> extends ElementBase {
   #context: { readonly value: TContext } | undefined;
 
   connect(context: TContext): this {
