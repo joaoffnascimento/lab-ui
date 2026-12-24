@@ -11,24 +11,38 @@ export interface ISheet {
 
 interface ISheetState {
   readonly panel: HTMLElement;
+  readonly media: MediaQueryList;
   opener: HTMLElement | null;
   inert: HTMLElement[];
 }
 
-// Everything outside the sheet is made inert, so Tab and screen readers stay inside it.
+// Everything outside the sheet is made inert, so Tab and screen readers stay inside it. Toasts float above
+// the sheet and have to be read and closed, so they stay reachable.
 function findOutside(panel: HTMLElement): HTMLElement[] {
   const parent = panel.parentElement;
   if (!parent || panel === document.body) {
     return [];
   }
   const siblings = [...parent.children].filter((node): node is HTMLElement => {
-    return node !== panel && node instanceof HTMLElement && !node.inert;
+    return node !== panel && node instanceof HTMLElement && !node.inert && !node.matches('.lab-toasts');
   });
   return [...siblings, ...findOutside(parent)];
 }
 
+// A control can match the selector and still refuse the focus, for example when it is disabled or hidden.
+function focusFirst(panel: HTMLElement): void {
+  for (const control of panel.querySelectorAll<HTMLElement>(FOCUSABLE)) {
+    control.focus();
+    if (document.activeElement === control) {
+      return;
+    }
+  }
+  panel.focus();
+}
+
 function openSheet(state: ISheetState): void {
-  if (state.panel.dataset.open === 'true') {
+  // On a wide screen the panel is part of the page: nothing to open, and nothing may become inert.
+  if (!state.media.matches || state.panel.dataset.open === 'true') {
     return;
   }
   state.opener = document.activeElement as HTMLElement | null;
@@ -40,7 +54,7 @@ function openSheet(state: ISheetState): void {
   setAttribute(state.panel, 'data-open', 'true');
   setAttribute(state.panel, 'role', 'dialog');
   setAttribute(state.panel, 'aria-modal', 'true');
-  (state.panel.querySelector<HTMLElement>(FOCUSABLE) ?? state.panel).focus();
+  focusFirst(state.panel);
 }
 
 function closeSheet(state: ISheetState): void {
@@ -56,9 +70,10 @@ function closeSheet(state: ISheetState): void {
   state.opener?.focus();
 }
 
-/** Opens and closes the detail panel of a `console` shell where it is shown as a sheet. */
+/** Opens and closes the detail panel of a `console` shell where it is shown as a sheet; elsewhere `open` does nothing. */
 export function createSheet(panel: HTMLElement): ISheet {
-  const state: ISheetState = { panel, opener: null, inert: [] };
+  const media = matchMedia(SHEET_QUERY);
+  const state: ISheetState = { panel, media, opener: null, inert: [] };
   setAttribute(panel, 'tabindex', '-1');
   panel.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
@@ -66,7 +81,7 @@ export function createSheet(panel: HTMLElement): ISheet {
     }
   });
   // Widening the window puts the panel back in the page, where nothing may stay inert.
-  matchMedia(SHEET_QUERY).addEventListener('change', (event) => {
+  media.addEventListener('change', (event) => {
     if (!event.matches) {
       closeSheet(state);
     }

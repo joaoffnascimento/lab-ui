@@ -46,6 +46,46 @@ describe('createSheet', () => {
     expect(document.activeElement).toBe(panel);
   });
 
+  it('should skip a disabled control when it moves the focus inside', () => {
+    const { panel, sheet } = setup(false);
+    panel.innerHTML = '<button disabled></button><button id="next"></button>';
+
+    sheet.open();
+
+    expect(document.activeElement?.id).toBe('next');
+  });
+
+  it('should try the next control when one refuses the focus', () => {
+    const { panel, sheet } = setup(false);
+    panel.innerHTML = '<button id="hidden"></button><button id="next"></button>';
+    vi.spyOn(panel.querySelector('#hidden') as HTMLElement, 'focus').mockImplementation(() => undefined);
+
+    sheet.open();
+
+    expect(document.activeElement?.id).toBe('next');
+  });
+
+  it('should leave the page alone on a wide screen', () => {
+    const { panel, opener, header, sheet } = setup();
+    media.matches = false;
+
+    sheet.open();
+
+    expect([panel.dataset.open, panel.getAttribute('role'), header.inert]).toEqual([undefined, null, false]);
+    expect(document.activeElement).toBe(opener);
+  });
+
+  it('should keep toasts reachable while it is open', () => {
+    const { header, sheet } = setup();
+    const toasts = document.createElement('div');
+    toasts.className = 'lab-toasts';
+    document.body.append(toasts);
+
+    sheet.open();
+
+    expect([header.inert, toasts.inert]).toEqual([true, false]);
+  });
+
   it('should restore the page and the focus when Escape is pressed', () => {
     const { panel, opener, header, sheet } = setup();
     sheet.open();
